@@ -19,6 +19,7 @@ The long lead is usually the anode. If you use an onboard LED, check the board's
 | Current state | LED |
 | --- | --- |
 | `clear` | Off |
+| `clear`, but the service's data stopped updating | Short flash every 2 s: unknown, not clear |
 | `uav` | Slow blink, 500 ms on and 500 ms off |
 | `missile` or `uav+missile` | Fast blink, 125 ms on and 125 ms off |
 
@@ -44,7 +45,7 @@ Region watched[] = {{"RU-BEL"}, {"RU-KRS"}};
 | --- | --- |
 | `onState(regions, count)` | A full snapshot arrived. Watched regions absent from `active` are clear. |
 | `onChange(code, old, next, record)` | A change, retraction or provisional correction arrived. Read the JSON record inside the callback. |
-| `onNotice(notice)` | The server sent information. A `resume_gap` means part of the history was lost. The current snapshot still applies. |
+| `onNotice(notice)` | The server sent information. A `resume_gap` means part of the history was lost. The current snapshot still applies. `data_stale` means the service's data stopped updating: treat `clear` as unknown until `data_fresh` or a new snapshot without another `data_stale`. |
 | `onError(message)` | A request failed, a response was invalid, or the connection went silent. |
 
 The stream uses `/api/v1/stream?region=RU-BEL,RU-KRS` for the two-region example. [AlertStream.h](errata_alerts_esp32/AlertStream.h) removes HTTP chunk framing and reads events line by line. Event data and individual JSON responses are limited to 16 KiB. Use a small set of regions.

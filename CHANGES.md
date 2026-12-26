@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- The LED gives a short flash every 2 s when no alert is on but the service reports that its data stopped updating (`data_stale`). Before, it stayed dark, which reads as clear.
+
 ## 1.0.0 · 2026-12-18
 
 - Added an Arduino ESP32 example with Wi-Fi, verified HTTPS, an embedded ISRG Root X2 certificate and a configurable LED or relay output.
